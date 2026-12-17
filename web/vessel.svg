@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 242" fill="none" stroke="#2252b9" stroke-width="1.5">
+<defs>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#719ef1" stroke-opacity=".24" stroke-width="1"/></pattern>
+ <pattern id="rails" width="9" height="12" patternUnits="userSpaceOnUse"><path d="M0 0V12M0 3H9M0 9H9" stroke-width=".8"/></pattern>
+ <pattern id="glass" width="7" height="8" patternUnits="userSpaceOnUse"><path d="M1 3H6" stroke-width="4"/></pattern>
+ <pattern id="ripples" width="73" height="9" patternUnits="userSpaceOnUse" patternTransform="skewX(-34)"><path d="M4 3h41m5 0h13M24 7h39" stroke-width="2" opacity=".32"/></pattern>
+ <g id="tank"><path d="M0 140v-22h9v-6h18v6h22v22" fill="#bad6ff"/><path d="M2 129h45v10H2z" fill="#729ff2"/><path d="M4 123h42M15 112v-6h6v6M37 118v-15h6v15M35 103h10M6 116v-9h5"/></g>
+ <linearGradient id="h"><stop stop-color="#113990"/><stop offset=".74" stop-color="#2865ea"/><stop offset="1" stop-color="#1541aa"/></linearGradient>
+</defs>
+<path fill="url(#grid)" stroke="none" d="M0 0h660v242H0z"/>
+<circle cx="453" cy="122" r="102" stroke-dasharray="3 6" opacity=".42"/>
+<path d="M51 186h568M22 192h614M80 169h533l-58 49H145Z" fill="url(#ripples)" stroke="none"/>
+<path d="M40 181h591M23 186h165m359 1h87M62 196h47m456 2h37"/>
+<g fill="#ecf6ff">
+<path d="M91 139V82h24V64h31v75Z"/><path d="M96 83h60l-6 12H99ZM111 64h44l4 12h-51Z"/>
+<path d="M106 64V38m-11 9h24m-19 7h14M134 64V25m-11 12h22m-25 15h30m-20-23h9M84 126l-8-38h17l8 38Z"/>
+<path fill="url(#glass)" d="M106 83h48v8h-48zM110 67h45v8h-45zM96 98h49v24H96z"/>
+<path fill="#295ade" d="M76 88h17l3 12H79Z"/>
+<path d="M85 96h71m-71 10h71m-71 10h71m-71 10h71M91 88v38m60-38v38"/>
+<path d="M185 134V87l53 21h-5l-43-13v39ZM448 134V82l-55 25h6l43-16v43Z"/>
+<path d="M183 87l4-9 51 30m208-26v-8l-53 33M566 128V62m-6 15h12m-14 11h16m-24 36 16-46 19 45"/>
+</g>
+<use href="#tank" x="164"/><use href="#tank" x="215"/><use href="#tank" x="266"/><use href="#tank" x="317"/><use href="#tank" x="368"/><use href="#tank" x="419"/><use href="#tank" x="470"/>
+<path d="M55 139v-13h109v4h348l18-18h78v19" fill="url(#rails)"/>
+<path d="M52 136h116v5h341l22-18h83q-24 23-31 48l-15 9H103l-15-14-27-5Z" fill="url(#h)"/>
+<path d="M82 163h503l-3 8-14 9H103Z" fill="#102e74"/>
+<path d="M62 142h94m16 3h340l19-17h71M108 174h438" stroke="#a1c8ff"/>
+<path d="M105 150h36m372-1h47" stroke="white" stroke-width="3"/>
+<circle cx="583" cy="139" r="4" fill="#e2eeff"/>
+<path d="M65 211v9m0-4h525m0-5v9M335 109V62l25-24h48M515 61h65l20 22" stroke-width="1"/>
+<g fill="#2456b8" stroke="none" font-family="monospace" font-size="11" letter-spacing="1"><text x="360" y="31">CARGO TANKS</text><text x="515" y="55">FWD</text><circle cx="335" cy="109" r="4"/><circle cx="600" cy="83" r="3"/></g>
+</svg>

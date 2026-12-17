@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 350" font-family="Arial,sans-serif">
+ <style>@keyframes move{to{stroke-dashoffset:-72}}@keyframes pulse{0%,35%,100%{fill:#edf4ff}15%{fill:#bad4ff}}@media(prefers-reduced-motion:no-preference){.signal{animation:move 1.8s linear infinite}.node{animation:pulse 7s infinite}}</style>
+ <rect width="1020" height="350" rx="22" fill="#102544"/>
+ <text x="36" y="48" fill="#9fc2ff" font-size="15" letter-spacing="3">SPEC-MATCH    /    BROWSER WORKFLOW</text>
+ <g fill="none" stroke-width="3"><path id="route" d="M112 181H460Q490 181 490 151V132Q490 112 510 112H690Q720 112 720 142V155Q720 181 750 181H900M460 181Q490 181 490 211V235Q490 255 510 255H690Q720 255 720 225V207Q720 181 750 181" stroke="#375987"/>
+ <use href="#route" stroke="#8cb9ff" stroke-dasharray="8 28" class="signal"/></g>
+<g transform="translate(30 131)"><rect width="180" height="100" rx="12" class="node" fill="#edf4ff" style="animation-delay:0s"/><text x="15" y="40" fill="#153c92" font-size="20" font-weight="bold">01   /   Read</text><text x="15" y="70" fill="#294267" font-size="17">PDF.js or text</text></g>
+<g transform="translate(258 131)"><rect width="180" height="100" rx="12" class="node" fill="#edf4ff" style="animation-delay:1s"/><text x="15" y="40" fill="#153c92" font-size="20" font-weight="bold">02   /   Parse</text><text x="15" y="70" fill="#294267" font-size="17">Normalise units</text></g>
+<g transform="translate(512 62)"><rect width="180" height="100" rx="12" class="node" fill="#edf4ff" style="animation-delay:2s"/><text x="15" y="40" fill="#153c92" font-size="20" font-weight="bold">03   /   Match</text><text x="15" y="70" fill="#294267" font-size="17">Grade and date</text></g>
+<g transform="translate(512 205)"><rect width="180" height="100" rx="12" class="node" fill="#edf4ff" style="animation-delay:2s"/><text x="15" y="40" fill="#153c92" font-size="20" font-weight="bold">04   /   Model</text><text x="15" y="70" fill="#294267" font-size="17">Blend curve</text></g>
+<g transform="translate(786 131)"><rect width="180" height="100" rx="12" class="node" fill="#edf4ff" style="animation-delay:3s"/><text x="15" y="40" fill="#153c92" font-size="20" font-weight="bold">05   /   Export</text><text x="15" y="70" fill="#294267" font-size="17">JSON + SHA-256</text></g>
+</svg>

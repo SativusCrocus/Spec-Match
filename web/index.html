@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec-Match — Fuel quality desk</title><link rel="stylesheet" href="desk.css"><script type="module" src="desk.js"></script></head>
+<body>
+<header><nav><strong><svg width="35" height="32" viewBox="0 0 35 32" fill="currentColor" aria-hidden="true"><path d="M1 10 17 1l17 9-8 4-9-5-9 5ZM1 17l8-4 17 9 8-4v5l-8 5ZM1 24l8-4 9 5-8 5Z"/></svg>Spec-Match</strong>
+<button id="architecture">Architecture</button><button id="watch"><span>▷</span> Walkthrough</button><small>● &nbsp; Local processing</small></nav></header>
+<main>
+<section class="hero"><div><label>01 &nbsp; / &nbsp; CARGO ANALYSIS</label>
+<h1>Fuel quality desk</h1><p>Check a fuel certificate against its destination limits. Explore a blend before you commit a cargo.</p>
+<button class="primary" id="upload">↑ &nbsp; Open certificate</button> <button id="verify">Verify file</button>
+<input type="file" hidden id="file" accept=".pdf,.txt"></div>
+<img src="vessel.svg" alt="Technical profile of a product tanker"></section>
+<section class="bar"><div class="switch"><button id="diesel">Atlantic diesel</button><button id="bunker">Marine bunker</button></div>
+<span id="source"></span><button id="export">↓ &nbsp; Export report</button></section>
+<section class="grid">
+<article><div class="heading"><h2 id="name"></h2><b id="badge"></b></div>
+<div class="filters">
+<label>SPECIFICATION<select id="spec"><option value="EN_590_2022">EN 590 · 2022</option><option value="ISO_8217_2024">ISO 8217 · 2024</option><option value="ASTM_D975_26C">ASTM D975 · 26c</option><option value="ASTM_D1655">ASTM D1655</option></select></label>
+<label id="destination">DESTINATION<select id="port"><option value="NLRTM">Rotterdam</option><option value="DEHAM">Hamburg</option><option value="GBFXT">Felixstowe</option><option value="CH">Switzerland</option><option value="FR">France</option></select></label>
+<label>CHECK DATE<input id="date" type="date" value="2026-12-17"></label></div>
+<div id="summary" role="status"></div>
+<table><thead><tr><th>Property</th><th>Measured</th><th>Limit</th><th>Result</th></tr></thead><tbody></tbody></table>
+<details><summary>Source text &amp; checks</summary><pre id="notes"></pre></details>
+</article>
+<aside><article><div class="heading"><h2>Blend simulator</h2><label>MODEL</label></div>
+<div id="model"><p id="recipe"></p><div class="metric"><output></output><b id="flag"></b></div>
+<svg id="plot" viewBox="0 0 340 154" role="img" aria-label="Predicted property versus cutter fraction"></svg>
+<div class="legend">━ &nbsp; Model &nbsp; &nbsp; <em>┄ &nbsp; Limit</em></div>
+<div class="heading"><strong id="fraction"></strong><strong id="percent"></strong></div>
+<input type="range" aria-label="Cutter percentage" id="slider" min="0" max="50" step="1" value="35">
+<p id="caution"></p></div></article>
+<article class="privacy"><strong>Local by design</strong><p>PDF and text files stay in this tab. Check extracted values against the original before relying on them.</p></article></aside>
+</section>
+<footer>Screening only. Confirm the applicable standard and laboratory results before release. <a href="https://github.com/SativusCrocus/Spec-Match">GitHub ↗</a></footer>
+</main>
+<dialog id="popup"><div class="heading"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div>
+<div id="film"><video controls playsinline preload="none" poster="poster.jpg" src="tour.mp4"></video></div>
+<div id="system"><img src="flow.svg" alt="Local file to PDF.js, property parsing, grade limits, blend modelling and report export"><p>PDF.js reads selectable text in your browser. The parser normalises measurements, then the rules engine compares recognised properties with the selected limits. The simulator models one property separately. Export saves a local snapshot.</p></div>
+<div id="hash"><p>Compare a file with a trusted SHA-256 digest. A match confirms identical bytes only.</p><input id="expected" placeholder="Expected SHA-256" aria-label="Expected SHA-256"><input id="compare" type="file"><button id="check" class="primary">Compare files</button><p role="status" id="outcome"></p></div>
+</dialog></body></html>
