@@ -1,0 +1,50 @@
+{
+  "name": "spec-match",
+  "version": "1.0.0",
+  "description": "Zero-upload browser and CLI fuel Certificate-of-Quality (CoQ) spec matcher and non-linear blending arbitrage compiler (spec-match/1.0)",
+  "type": "module",
+  "bin": {
+    "spec-match": "./bin/spec-match.mjs"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./blending": "./dist/blending.js",
+    "./specs": "./dist/specs.js",
+    "./extractor": "./dist/extractor/index.js",
+    "./card": "./dist/card/clearance-card.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "cli": "tsx src/cli.ts",
+    "demo:diesel": "tsx src/cli.ts demo atlantic-diesel",
+    "demo:bunker": "tsx src/cli.ts demo marine-bunker",
+    "build:web": "npm run build && node build-web.mjs"
+  },
+  "keywords": [
+    "fuel",
+    "coq",
+    "certificate-of-quality",
+    "en-590",
+    "astm-d975",
+    "astm-d1655",
+    "iso-8217",
+    "iso-4259",
+    "refutas",
+    "blending",
+    "trading"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "4.10.38"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}

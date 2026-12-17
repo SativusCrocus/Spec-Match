@@ -1,0 +1,13 @@
+name = "spec-match-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+PUBLIC_APP_URL = "https://spec-match.io"
+STRIPE_PRICE_TRADER_PRO = "price_specmatch_trader_pro_149"
+STRIPE_PRICE_DESK_API = "price_specmatch_desk_api_499"
+
+# Bind KV namespace for 90-day non-PII canonical proof hashes (zero PDF bytes stored)
+# [[kv_namespaces]]
+# binding = "PROOFS_KV"
+# id = "<your-kv-namespace-id>"
