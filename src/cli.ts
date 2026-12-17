@@ -12,7 +12,7 @@ import {
   extractBornDigitalPdfTokens,
   parseCoQTextWithProvenance
 } from './extractor/pdfjs-worker.js';
-import { evaluateCoQAgainstSpec } from './specs.js';
+import { evaluateCoQAgainstSpec, getSpecDefinition } from './specs.js';
 import {
   BlendComponent,
   PortCode,
@@ -187,6 +187,18 @@ Usage:
       rawText,
       iso17025Detected
     });
+
+    const { definition } = getSpecDefinition(spec, {port, grade, usState, date});
+    const missing = definition.limits.filter(limit => !Number.isFinite(properties[limit.property]));
+    if (spec === 'ASTM_D1655' && (!Number.isFinite(properties.smoke_point_mm) ||
+        (properties.smoke_point_mm < 25 && !Number.isFinite(properties.naphthalenes_vol_pct)))) {
+      console.error('Incomplete Jet A-1 smoke point assessment.');
+      return 1;
+    }
+    if (!specEval.propertyVerdicts.length || missing.length) {
+      console.error('Incomplete certificate. Missing measurements: ' + missing.map(l => l.label).join(', '));
+      return 1;
+    }
 
     let blendingSummary;
     if (blendPath) {

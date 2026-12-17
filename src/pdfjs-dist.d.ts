@@ -1,6 +1,7 @@
 declare module 'pdfjs-dist' {
   export interface PdfTextItem {
     str: string;
+    hasEOL?: boolean;
     transform: number[];
     width?: number;
   }

@@ -87,3 +87,17 @@ it('reads sulphur in both spellings and normalises mass percent', () => {
     expect(doc.properties.sulfur_mg_kg).toBeCloseTo(4600)
   }
 })
+
+it('preserves separate measurements on a single PDF page', async () => {
+  const {PDFDocument} = await import('pdf-lib')
+  const {extractBornDigitalPdfTokens} = await import('../src/extractor/pdfjs-worker.js')
+  const pdf = await PDFDocument.create()
+  const page = pdf.addPage()
+  page.drawText('Density @ 15 C EN ISO 12185 832 kg/m3', {x:30,y:700})
+  page.drawText('Total Sulfur EN ISO 20846 14 mg/kg', {x:30,y:670})
+  page.drawText('Flash Point EN ISO 2719 63 C', {x:30,y:640})
+  const {rawText} = await extractBornDigitalPdfTokens(await pdf.save())
+  const {properties} = parseCoQTextWithProvenance({rawText,referenceTempC:40,
+    sourcePdfSha256:'', fileName:'multi-row.pdf'})
+  expect(properties).toMatchObject({density_15c_kg_m3:832, sulfur_mg_kg:14, flash_point_c:63})
+})

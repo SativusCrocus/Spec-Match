@@ -291,7 +291,8 @@ export async function extractBornDigitalPdfTokens(pdfBytes: Uint8Array): Promise
     const viewport = page.getViewport({ scale: 1.0 });
     const textContent = await page.getTextContent();
 
-    const lineChunks: string[] = [];
+    let line = '';
+    let previousY: number | undefined;
     for (const item of textContent.items) {
       if (!('str' in item) || !item.str.trim()) continue;
       const tx = item.transform;
@@ -311,9 +312,19 @@ export async function extractBornDigitalPdfTokens(pdfBytes: Uint8Array): Promise
         y1,
         confidence: 0.99
       });
-      lineChunks.push(item.str);
+      if (previousY !== undefined && Math.abs(yBottom - previousY) > 3) {
+        pageLines.push(line);
+        line = '';
+      }
+      line += ' ' + item.str;
+      previousY = yBottom;
+      if (item.hasEOL) {
+        pageLines.push(line);
+        line = '';
+        previousY = undefined;
+      }
     }
-    pageLines.push(lineChunks.join(' '));
+    if (line) pageLines.push(line);
   }
 
   return { rawText: pageLines.join('\n'), tokens };
